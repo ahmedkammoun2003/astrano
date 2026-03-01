@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+pip-log.txt
+pip-delete-this-directory.txt
+.venv
+bin/
+lib/
+include/
+local/
+
+# Databases
+instance/
+*.db
+*.sqlite3
+
+# Git
+.git
+.gitignore
+
+# Environment
+.env
+.flaskenv
+
+# Docker
+Dockerfile
+docker-compose.yml
+.dockerignore

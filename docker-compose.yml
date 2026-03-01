@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: astranova_app
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=astranova-secret-2025
+      - OLLAMA_HOST=http://ollama:11434
+    volumes:
+      - ./instance:/usr/src/app/instance
+    depends_on:
+      - ollama
+    networks:
+      - astranova-network
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - astranova-network
+    # Pull model on startup (optional, user can also do it via command line)
+    entrypoint: ["/bin/bash", "-c", "ollama serve & sleep 10 && ollama pull llama3.2:1b && wait"]
+
+networks:
+  astranova-network:
+    driver: bridge
+
+volumes:
+  ollama_data:
